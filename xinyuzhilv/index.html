@@ -1,0 +1,2329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#c9a227" />
+  <meta name="description" content="智绘王屋 - 依托王屋山5A级景区，串联愚公村、迎门村、原庄村三村文旅资源，打造文旅助农平台，助力乡村振兴" />
+  <meta name="keywords" content="王屋山,文旅助农,乡村旅游,愚公村,迎门村,原庄村,乡村振兴,智能导览" />
+  <meta name="author" content="智绘王屋团队" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="智绘王屋 - 文旅助农平台" />
+  <meta property="og:description" content="依托王屋山5A级景区，串联三村文旅资源，助力乡村振兴" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.xinyuzhilv.xyz" />
+  <title>智绘王屋 - 文旅助农 · 智能咨询</title>
+  <style>
+    /* 页面加载动画 */
+    .loading-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #f9f6f1 0%, #f0ebe3 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 99999;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    .loading-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .loading-content {
+      text-align: center;
+      animation: fadeInUp 0.8s ease;
+    }
+    .loading-logo {
+      font-size: 4rem;
+      animation: bounce 1.5s ease-in-out infinite;
+      margin-bottom: 1rem;
+    }
+    .loading-text {
+      font-family: "Noto Serif SC", serif;
+      font-size: 1.8rem;
+      color: #8b6914;
+      font-weight: 600;
+      letter-spacing: 4px;
+      margin-bottom: 1.5rem;
+    }
+    .loading-dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    .loading-dots span {
+      width: 10px;
+      height: 10px;
+      background: linear-gradient(135deg, #c9a227 0%, #e8c547 100%);
+      border-radius: 50%;
+      animation: loadingDot 1.4s ease-in-out infinite both;
+    }
+    .loading-dots span:nth-child(1) { animation-delay: 0s; }
+    .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+    
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+    @keyframes loadingDot {
+      0%, 80%, 100% { transform: scale(0); opacity: 0.5; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      background-color: #f9f6f1;
+      background-image: url("https://wang-img-bed.oss-cn-beijing.aliyuncs.com/img/arnaud-schildknecht-FY7CehhJusI-unsplash.jpg");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(248, 245, 240, 0.82);
+      z-index: -1;
+    }
+    header.header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(154, 113, 0, 0.95) !important;
+      box-shadow: 0 2px 12px rgba(44, 36, 22, 0.1);
+      font-family: "Long Cang", "Ma Shan Zheng", "Noto Serif SC", cursive;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+    }
+    header.header.scrolled {
+      background: rgba(154, 113, 0, 0.98) !important;
+      box-shadow: 0 6px 25px rgba(44, 36, 22, 0.18) !important;
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .logo-text {
+      font-family: "Noto Serif SC", serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #f5e6c8;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+    }
+    a { text-decoration: none; color: inherit; }
+    .nav {
+      display: flex;
+      gap: 1.25rem;
+    }
+    .nav a {
+      font-family: "Long Cang", "Ma Shan Zheng", "Noto Serif SC", serif;
+      font-weight: 400;
+      font-size: 1.1rem;
+      color: #e2d5c4;
+      letter-spacing: 0.03em;
+      padding: 0.4rem 0;
+      text-decoration: none;
+    }
+    .nav a:hover { color: #fff; }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .ai-header-fab {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #c9a227 0%, #9a7100 100%);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ai-header-fab-icon { width: 40px; height: 40px; object-fit: contain; }
+    .header-action-link {
+      font-family: "Noto Serif SC", serif;
+      font-weight: 600;
+      color: #e2d5c4;
+      font-size: 1.05rem;
+    }
+    .btn-primary-nav {
+      padding: 0.5rem 1rem;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .nav-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 4px;
+      align-items: center;
+      justify-content: center;
+    }
+    .hamburger {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #f5e6c8;
+      position: relative;
+    }
+    .hamburger::before,
+    .hamburger::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: #f5e6c8;
+      transition: transform 0.2s;
+    }
+    .hamburger::before { top: -6px; }
+    .hamburger::after { top: 6px; }
+    .nav-toggle[aria-expanded="true"] .hamburger { background: transparent; }
+    .nav-toggle[aria-expanded="true"] .hamburger::before { transform: rotate(45deg) translate(5px, 5px); }
+    .nav-toggle[aria-expanded="true"] .hamburger::after { transform: rotate(-45deg) translate(5px, -5px); }
+    .hero {
+      position: relative;
+      height: 420px;
+      overflow: hidden;
+    }
+    .carousel { position: relative; height: 100%; width: 100%; }
+    .carousel-track { position: relative; height: 100%; }
+    .slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+    .slide.active { opacity: 1; z-index: 1; }
+    .carousel-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(30, 35, 30, 0.55) 0%, rgba(20, 25, 22, 0.65) 100%);
+    }
+    .hero-caption {
+      text-align: left;
+      padding: 1.5rem 2rem 1.5rem 6rem;
+      max-width: 560px;
+    }
+    .hero-title {
+      font-family: "Noto Serif SC", serif;
+      font-size: clamp(1.5rem, 4.5vw, 2.5rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.3;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+    .hero-subtitle {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.92);
+      line-height: 1.5;
+    }
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .hero-tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.18);
+      color: rgba(255, 255, 255, 0.95);
+      font-size: 0.75rem;
+    }
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    .hero .btn-hero {
+      display: inline-block !important;
+      padding: 0.5rem 1.2rem !important;
+      border-radius: 24px !important;
+      font-weight: 600 !important;
+      font-size: 0.9rem !important;
+      text-decoration: none !important;
+      transition: all 0.3s ease !important;
+      position: relative !important;
+      overflow: hidden !important;
+    }
+    .hero .btn-hero::before {
+      content: "" !important;
+      position: absolute !important;
+      top: 0 !important;
+      left: -100% !important;
+      width: 100% !important;
+      height: 100% !important;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent) !important;
+      transition: left 0.6s ease !important;
+    }
+    .hero .btn-hero:hover::before {
+      left: 100% !important;
+    }
+    .hero .btn-hero-primary {
+      background: rgba(30, 55, 45, 0.95) !important;
+      color: #fff !important;
+      border: none !important;
+      box-shadow: 0 4px 15px rgba(30, 55, 45, 0.4) !important;
+    }
+    .hero .btn-hero-primary:hover {
+      background: rgba(30, 55, 45, 1) !important;
+      transform: translateY(-2px) !important;
+      box-shadow: 0 6px 25px rgba(30, 55, 45, 0.5) !important;
+      opacity: 1 !important;
+    }
+    .hero .btn-hero-secondary {
+      background: transparent !important;
+      color: #fff !important;
+      border: 2px solid rgba(255, 255, 255, 0.7) !important;
+    }
+    .hero .btn-hero-secondary:hover {
+      background: rgba(255, 255, 255, 0.1) !important;
+      border-color: #fff !important;
+      transform: translateY(-2px) !important;
+      opacity: 1 !important;
+    }
+    .quick-access {
+      background: linear-gradient(135deg, #c9a227 0%, #9a7100 100%);
+      padding: 0.5rem 1rem;
+      margin: -2rem 1.5rem 0;
+      border-radius: 8px;
+      position: relative;
+      z-index: 10;
+    }
+    .quick-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.5rem;
+    }
+    .quick-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0.4rem 0.25rem;
+      color: #f5e6c8;
+      text-decoration: none;
+      border-radius: 8px;
+      min-height: 64px;
+    }
+    .quick-icon-wrap {
+      width: 2.5rem;
+      height: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .quick-item img.quick-icon {
+      width: 2rem;
+      height: 2rem;
+      object-fit: contain;
+    }
+    .quick-item span:last-child { font-size: 0.8rem; text-align: center; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    .section-title {
+      font-family: "Noto Serif SC", serif;
+      font-size: 1.75rem;
+      color: #9a7100;
+      text-align: center;
+      margin: 2rem 0 1.5rem;
+    }
+    .info-card {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 12px rgba(44, 36, 22, 0.08);
+      border-left: 4px solid #c9a227;
+    }
+    .weather-strip {
+      margin: 0 0 1.5rem;
+      border-radius: 8px;
+      overflow: hidden;
+      background: linear-gradient(105deg, #8a6408 0%, #c4920a 18%, #f0d060 38%, #daa520 52%, #b87a10 68%, #8a6408 82%, #6b4d06 100%);
+      color: #fff9e6;
+    }
+    .weather-strip-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.85rem 1.25rem;
+      padding: 0.85rem 1.1rem;
+      font-size: 0.82rem;
+    }
+    .weather-item { display: inline-flex; align-items: center; gap: 0.4rem; }
+    .tiles-grid { display: grid; grid-template-columns: repeat(5, 1fr); }
+    .tile {
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(44, 36, 22, 0.08);
+    }
+    .tile-img { height: 160px; background-size: cover; background-position: center; }
+    .tile h3 {
+      font-family: "Noto Serif SC", serif;
+      font-size: 1rem;
+      padding: 1rem;
+      text-align: center;
+    }
+    .tile.center-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background: linear-gradient(180deg, #f0e6d4 0%, #e8dcc8 100%);
+      border: 1px solid #d4bc82;
+    }
+    .brand-name {
+      font-family: "Noto Serif SC", serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #9a7100;
+    }
+    .product-cards.specialty-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+    .product-card {
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+    }
+    .product-card-img {
+      width: 100%;
+      height: 180px;
+      background-size: cover;
+      background-position: center;
+    }
+    .product-card-info { padding: 0.75rem 0.9rem; }
+    .product-card-title { font-size: 0.9rem; color: #333; }
+    .product-card-price { font-size: 1.25rem; font-weight: 700; color: #ff6700; }
+    .footer {
+      background: #c9a227;
+      color: #fff;
+      padding: 3rem 0 0;
+    }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .footer-links { display: flex; gap: 3rem; }
+    .footer-col h4 { margin-bottom: 0.75rem; }
+    .footer-col a {
+      display: block;
+      margin-bottom: 0.4rem;
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 768px) {
+      .header-inner { flex-wrap: wrap; }
+      .nav { display: none; }
+      .nav.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #9a7100;
+        padding: 0.5rem 0;
+      }
+      .nav a { padding: 0.75rem 1rem; }
+      .nav-toggle { display: flex; }
+      .hero { height: 320px; }
+      .hero-caption { padding: 1rem 1.5rem 1rem 4rem; max-width: 100%; }
+      .hero-title { font-size: 1.3rem; }
+      .quick-access { margin: -1.5rem 0.75rem 0; }
+      .quick-inner { grid-template-columns: repeat(3, 1fr); }
+      .tiles-grid { grid-template-columns: repeat(2, 1fr); }
+      .product-cards.specialty-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-inner { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .hero-caption { padding: 0.75rem 1rem; }
+      .hero-tags { gap: 0.35rem; margin-bottom: 0.5rem; }
+      .hero-tag { padding: 0.15rem 0.5rem; font-size: 0.7rem; }
+      .btn-hero { padding: 0.45rem 1rem; font-size: 0.85rem; }
+    }
+    @media (max-width: 480px) {
+      .logo-text { font-size: 1.25rem; }
+      .btn-primary-nav { display: none; }
+      .hero { height: 280px; }
+      .quick-item span:last-child { font-size: 0.7rem; }
+    }
+    /* ========== 三村文旅样式 ========== */
+    .villages-section {
+      padding: 2rem 0;
+      background: linear-gradient(180deg, #f9f6f1 0%, #f0e6d4 100%);
+    }
+    .villages-intro {
+      text-align: center;
+      color: #7a6430;
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+    }
+    .villages-overview {
+      margin-bottom: 2.5rem;
+    }
+    .village-overview-card {
+      background: linear-gradient(135deg, #c9a227 0%, #9a7100 100%);
+      padding: 1.75rem 2rem;
+      border-radius: 12px;
+      color: #fff;
+      text-align: center;
+      box-shadow: 0 8px 30px rgba(201, 162, 39, 0.3);
+    }
+    .village-badge {
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      font-size: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .village-overview-card h3 {
+      font-family: "Noto Serif SC", serif;
+      font-size: 1.4rem;
+      margin-bottom: 0.75rem;
+    }
+    .village-overview-card p {
+      font-size: 0.9rem;
+      opacity: 0.95;
+      line-height: 1.6;
+    }
+    
+    /* 创新模式规划 */
+    .village-models {
+      margin-top: 2.5rem;
+    }
+    .models-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+    .model-card {
+      background: linear-gradient(135deg, #f9f6f1 0%, #f0e6d4 100%);
+      padding: 1.5rem;
+      border-radius: 16px;
+      border-left: 4px solid #28a745;
+    }
+    .model-icon {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+    }
+    .model-card h4 {
+      font-family: "Noto Serif SC", serif;
+      font-size: 1rem;
+      color: #3d3d3d;
+      margin: 0 0 0.5rem 0;
+    }
+    .model-card p {
+      font-size: 0.85rem;
+      color: #5a5a5a;
+      line-height: 1.5;
+      margin: 0 0 0.75rem 0;
+    }
+    .model-highlight {
+      display: inline-block;
+      padding: 0.3rem 0.7rem;
+      background: rgba(40, 167, 69, 0.1);
+      color: #28a745;
+      border-radius: 15px;
+      font-size: 0.7rem;
+      font-weight: 500;
+    }
+
+    /* 助农特产展示 */
+    .village-products {
+      margin-top: 2.5rem;
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+    .product-item {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 15px rgba(44, 36, 22, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .product-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(201, 162, 39, 0.2);
+    }
+    .product-img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      background: linear-gradient(135deg, #f0e6d4 0%, #e8dcc8 100%);
+    }
+    .product-info {
+      padding: 1rem;
+    }
+    .product-info h4 {
+      font-family: "Noto Serif SC", serif;
+      font-size: 1rem;
+      color: #3d3d3d;
+      margin: 0 0 0.3rem 0;
+    }
+    .product-village {
+      font-size: 0.75rem;
+      color: #c9a227;
+      margin: 0 0 0.4rem 0;
+    }
+    .product-desc {
+      font-size: 0.8rem;
+      color: #6a6a6a;
+      line-height: 1.4;
+      margin: 0 0 0.5rem 0;
+    }
+    .product-tag {
+      display: inline-block;
+      padding: 0.2rem 0.5rem;
+      background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+      color: #fff;
+      border-radius: 15px;
+      font-size: 0.65rem;
+      font-weight: 500;
+    }
+    .product-tag.legacy {
+      background: linear-gradient(135deg, #c9a227 0%, #9a7100 100%);
+    }
+
+    /* 三村卡片布局 */
+    .villages-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .village-card-mini {
+      background: linear-gradient(145deg, #ffffff 0%, #fefbf7 100%);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(201, 162, 39, 0.12);
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border: 1px solid rgba(201, 162, 39, 0.12);
+      position: relative;
+    }
+    .village-card-mini::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #c9a227 0%, #e8c547 50%, #c9a227 100%);
+    }
+    .village-card-mini:hover {
+      transform: translateY(-6px) scale(1.015);
+      box-shadow: 0 10px 30px rgba(201, 162, 39, 0.2);
+    }
+    .village-card-img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      background: linear-gradient(135deg, #f9f6f1 0%, #f0ebe3 100%);
+      transition: transform 0.3s ease;
+    }
+    .village-card-mini:hover .village-card-img {
+      transform: scale(1.04);
+    }
+    .village-card-content {
+      padding: 1.25rem;
+    }
+    .village-card-icon {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      filter: drop-shadow(0 2px 6px rgba(201, 162, 39, 0.25));
+    }
+    .village-card-header h3 {
+      font-family: "Noto Serif SC", serif;
+      font-size: 1.15rem;
+      color: #8b6914;
+      margin: 0 0 0.4rem 0;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+    .village-card-tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      background: linear-gradient(135deg, rgba(201, 162, 39, 0.12) 0%, rgba(201, 162, 39, 0.06) 100%);
+      color: #9a7100;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      border: 1px solid rgba(201, 162, 39, 0.15);
+    }
+    .village-card-features {
+      margin: 1rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.45rem 0.65rem;
+      background: linear-gradient(135deg, rgba(201, 162, 39, 0.03) 0%, rgba(201, 162, 39, 0.01) 100%);
+      border-radius: 10px;
+      font-size: 0.82rem;
+      color: #4a4a4a;
+      transition: background 0.3s ease;
+    }
+    .village-card-mini:hover .feature-item {
+      background: linear-gradient(135deg, rgba(201, 162, 39, 0.06) 0%, rgba(201, 162, 39, 0.03) 100%);
+    }
+    .feature-icon {
+      font-size: 1rem;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(201, 162, 39, 0.08) 0%, rgba(201, 162, 39, 0.04) 100%);
+      border-radius: 8px;
+    }
+    .village-card-stats {
+      display: flex;
+      gap: 0.5rem;
+      padding-top: 1rem;
+      border-top: 1px dashed rgba(201, 162, 39, 0.15);
+    }
+    .village-card-stats .stat {
+      font-size: 0.72rem;
+      color: #8b7355;
+      padding: 0.3rem 0.6rem;
+      background: linear-gradient(135deg, rgba(201, 162, 39, 0.04) 0%, rgba(201, 162, 39, 0.02) 100%);
+      border-radius: 12px;
+      font-weight: 500;
+    }
+    
+    .village-routes {
+      margin-top: 2rem;
+    }
+    .route-title {
+      font-family: "Noto Serif SC", serif;
+      font-size: 1.3rem;
+      color: #9a7100;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    .route-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 10px rgba(44, 36, 22, 0.06);
+      border-left: 4px solid #c9a227;
+    }
+    .route-card h4 {
+      font-family: "Noto Serif SC", serif;
+      font-size: 1.1rem;
+      color: #9a7100;
+      margin-bottom: 1rem;
+    }
+    .route-timeline {
+      position: relative;
+      padding-left: 1.5rem;
+    }
+    .route-timeline::before {
+      content: "";
+      position: absolute;
+      left: 0.35rem;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #d4bc82;
+    }
+    .route-step {
+      position: relative;
+      margin-bottom: 1rem;
+    }
+    .route-step:last-child {
+      margin-bottom: 0;
+    }
+    .step-num {
+      position: absolute;
+      left: -1.5rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.7rem;
+      height: 1.7rem;
+      background: linear-gradient(135deg, #c9a227 0%, #9a7100 100%);
+      color: #fff;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(201, 162, 39, 0.3);
+    }
+    .route-step p {
+      font-size: 0.88rem;
+      color: #3d3d3d;
+      line-height: 1.5;
+      margin: 0;
+    }
+    
+    @media (max-width: 768px) {
+      .achievements-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .models-grid {
+        grid-template-columns: 1fr;
+      }
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+      }
+      .villages-cards {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      .village-card-mini {
+        border-radius: 16px;
+      }
+      .village-card-img {
+        height: 150px;
+      }
+      .village-card-content {
+        padding: 1rem;
+      }
+      .village-card-icon {
+        font-size: 1.8rem;
+        margin-bottom: 0.5rem;
+      }
+      .village-card-header h3 {
+        font-size: 1.15rem;
+      }
+      .village-card-tag {
+        font-size: 0.65rem;
+        padding: 0.2rem 0.6rem;
+      }
+      .village-card-features {
+        margin: 1rem 0;
+        gap: 0.5rem;
+      }
+      .feature-item {
+        padding: 0.4rem 0.6rem;
+        font-size: 0.82rem;
+      }
+      .feature-icon {
+        width: 24px;
+        height: 24px;
+        font-size: 0.95rem;
+      }
+      .village-card-stats {
+        padding-top: 0.8rem;
+        gap: 0.5rem;
+      }
+      .village-card-stats .stat {
+        font-size: 0.7rem;
+        padding: 0.3rem 0.6rem;
+      }
+      .route-card {
+        padding: 1rem;
+      }
+    }
+    @media (max-width: 480px) {
+      .achievements-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+      .achievement-value {
+        font-size: 1.25rem;
+      }
+      .village-card-img {
+        height: 130px;
+      }
+      .village-card-content {
+        padding: 0.8rem;
+      }
+      .village-card-icon {
+        font-size: 1.5rem;
+      }
+      .village-card-header h3 {
+        font-size: 1rem;
+      }
+      .feature-item {
+        font-size: 0.78rem;
+        padding: 0.3rem 0.5rem;
+      }
+      .feature-icon {
+        width: 22px;
+        height: 22px;
+        font-size: 0.85rem;
+      }
+    }
+    /* ========== 周边乡村联动样式 ========== */
+    .village-partners {
+      margin-top: 2.5rem;
+    }
+    .partner-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+    .partner-card {
+      background: #fff;
+      padding: 1.25rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(44, 36, 22, 0.06);
+    }
+    .partner-icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.75rem;
+    }
+    .partner-card h4 {
+      font-family: "Noto Serif SC", serif;
+      font-size: 1rem;
+      color: #9a7100;
+      margin-bottom: 0.5rem;
+    }
+    .partner-card p {
+      font-size: 0.85rem;
+      color: #5a5a5a;
+      line-height: 1.5;
+      margin: 0;
+    }
+    /* ========== 创新点展示样式 ========== */
+    .innovation-section {
+      margin-top: 2.5rem;
+    }
+    .innovation-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+    .innovation-card {
+      background: linear-gradient(135deg, #fff 0%, #f9f6f1 100%);
+      padding: 1.5rem 1.25rem;
+      border-radius: 16px;
+      border-top: 4px solid #c9a227;
+      position: relative;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 2px 15px rgba(44, 36, 22, 0.08);
+    }
+    .innovation-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(201, 162, 39, 0.2);
+    }
+    .innovation-icon {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+    }
+    .innovation-num {
+      display: inline-block;
+      width: 2rem;
+      height: 2rem;
+      background: linear-gradient(135deg, #c9a227 0%, #9a7100 100%);
+      color: #fff;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.75rem;
+    }
+    .innovation-card h4 {
+      font-family: "Noto Serif SC", serif;
+      font-size: 1rem;
+      color: #9a7100;
+      margin-bottom: 0.5rem;
+    }
+    .innovation-card p {
+      font-size: 0.8rem;
+      color: #5a5a5a;
+      line-height: 1.5;
+      margin: 0;
+    }
+    /* ========== 助农成果展示样式 ========== */
+    .achievements-section {
+      margin-top: 2.5rem;
+    }
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+    .achievement-item {
+      background: linear-gradient(135deg, #c9a227 0%, #9a7100 100%);
+      padding: 1.5rem 1rem;
+      border-radius: 10px;
+      text-align: center;
+      color: #fff;
+    }
+    .achievement-value {
+      font-family: "Noto Serif SC", serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    .achievement-label {
+      font-size: 0.75rem;
+      opacity: 0.9;
+    }
+    /* ========== 响应式调整 ========== */
+    @media (max-width: 768px) {
+      .partner-cards {
+        grid-template-columns: 1fr;
+      }
+      .innovation-cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .achievements-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .achievement-value {
+        font-size: 1.25rem;
+      }
+    }
+    @media (max-width: 480px) {
+      .innovation-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="styles.css?v=20250409_2" />
+  <style>
+    /* AI对话框表单布局修复 */
+    .ai-chat-form {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 0.5rem !important;
+    }
+    .ai-quick-questions {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 0.5rem !important;
+    }
+    .ai-toolbar {
+      display: flex !important;
+      align-items: center !important;
+      gap: 0.5rem !important;
+      width: 100% !important;
+    }
+    .ai-input-container {
+      flex: 1 !important;
+      min-width: 0 !important;
+      position: relative !important;
+    }
+    .ai-input-container input[type="text"] {
+      width: 100% !important;
+      box-sizing: border-box !important;
+    }
+    .ai-right-actions {
+      display: flex !important;
+      align-items: center !important;
+      gap: 0.5rem !important;
+      flex-shrink: 0 !important;
+    }
+    
+    /* 浮动AI助手按钮 - 使用AI人物图片 */
+    .floating-ai-btn {
+      position: fixed;
+      right: 1.5rem;
+      bottom: 1.5rem;
+      width: 85px;
+      height: 85px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fff9e6 0%, #ffe4c4 100%);
+      box-shadow: 0 6px 30px rgba(201, 162, 39, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 4px solid #c9a227;
+      animation: float 3s ease-in-out infinite;
+    }
+    .floating-ai-btn:hover {
+      transform: scale(1.12);
+      box-shadow: 0 10px 40px rgba(201, 162, 39, 0.5);
+    }
+    .floating-ai-btn:active {
+      transform: scale(0.95);
+    }
+    .ai-character-img {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .floating-ai-tooltip {
+      position: absolute;
+      right: 95px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.85);
+      color: #fff;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+    .floating-ai-btn:hover .floating-ai-tooltip {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* ========== 微信浏览器强制修复样式 - 最高优先级 ========== */
+    /* AI咨询文字 - 强制显示 */
+    .header-actions .header-action-link,
+    html.weixin-browser .header-actions .header-action-link,
+    body.weixin-browser .header-actions .header-action-link {
+      display: inline-block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      color: #ffffff !important;
+      font-size: 0.8rem !important;
+      margin-left: 0.4rem !important;
+      white-space: nowrap !important;
+      font-family: "Noto Serif SC", "SimSun", serif !important;
+      font-weight: 600 !important;
+    }
+    /* AI按钮 - 强制显示 */
+    .header-actions .ai-header-fab,
+    html.weixin-browser .header-actions .ai-header-fab,
+    body.weixin-browser .header-actions .ai-header-fab {
+      display: -webkit-flex !important;
+      display: flex !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      width: 44px !important;
+      height: 44px !important;
+      -webkit-align-items: center !important;
+      align-items: center !important;
+      -webkit-justify-content: center !important;
+      justify-content: center !important;
+    }
+    /* AI图标 - 强制显示 */
+    .ai-header-fab .ai-header-fab-icon,
+    html.weixin-browser .ai-header-fab .ai-header-fab-icon,
+    body.weixin-browser .ai-header-fab .ai-header-fab-icon {
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      width: 40px !important;
+      height: 40px !important;
+      -webkit-transform: translateZ(0) !important;
+      transform: translateZ(0) !important;
+    }
+    /* ========== 微信浏览器弹框大小修复 - 移动端 ========== */
+    @media screen and (max-width: 768px) {
+      .ai-chat-widget,
+      html.weixin-browser .ai-chat-widget,
+      body.weixin-browser .ai-chat-widget {
+        position: fixed !important;
+        bottom: 1rem !important;
+        right: 0.75rem !important;
+        left: 0.75rem !important;
+        width: auto !important;
+        height: 75vh !important;
+        max-height: 650px !important;
+        min-height: 400px !important;
+        display: -webkit-flex !important;
+        display: flex !important;
+        visibility: hidden;
+        -webkit-transform: translateZ(0) !important;
+        transform: translateZ(0) !important;
+      }
+      .ai-chat-widget[aria-hidden="false"],
+      html.weixin-browser .ai-chat-widget[aria-hidden="false"],
+      body.weixin-browser .ai-chat-widget[aria-hidden="false"] {
+        visibility: visible !important;
+        opacity: 1 !important;
+      }
+    }
+    @media screen and (max-width: 480px) {
+      .ai-chat-widget,
+      html.weixin-browser .ai-chat-widget,
+      body.weixin-browser .ai-chat-widget {
+        bottom: 0.75rem !important;
+        right: 0.5rem !important;
+        left: 0.5rem !important;
+        height: 70vh !important;
+        max-height: 550px !important;
+        min-height: 350px !important;
+      }
+      .header-actions .header-action-link,
+      html.weixin-browser .header-actions .header-action-link,
+      body.weixin-browser .header-actions .header-action-link {
+        font-size: 0.75rem !important;
+        margin-left: 0.2rem !important;
+      }
+      .header-actions .ai-header-fab,
+      html.weixin-browser .header-actions .ai-header-fab,
+      body.weixin-browser .header-actions .ai-header-fab {
+        width: 36px !important;
+        height: 36px !important;
+      }
+      .ai-header-fab .ai-header-fab-icon,
+      html.weixin-browser .ai-header-fab .ai-header-fab-icon,
+      body.weixin-browser .ai-header-fab .ai-header-fab-icon {
+        width: 32px !important;
+        height: 32px !important;
+      }
+    }
+    /* ========== 微信浏览器X5内核特殊修复 ========== */
+    .weixin-browser .header-action-link,
+    .weixin-browser .ai-header-fab,
+    .weixin-browser .ai-header-fab-icon {
+      display: inline-block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;600&family=Long+Cang&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- 页面加载动画 -->
+  <div class="loading-screen" id="loading-screen">
+    <div class="loading-content">
+      <div class="loading-logo">🏔️</div>
+      <div class="loading-text">智绘王屋</div>
+      <div class="loading-dots">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </div>
+  
+  <!-- 顶部导航 -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="#" class="logo">
+        <img src="./images/logo666.jpg" alt="智绘王屋" class="logo-img" />
+        <span class="logo-text">智绘王屋</span>
+      </a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="打开菜单" aria-expanded="false">
+        <span class="hamburger"></span>
+      </button>
+      <nav class="nav" id="main-nav">
+        <a href="#home">首页</a>
+        <a href="#villages">乡村文旅</a>
+        <a href="#overview">概况</a>
+        <a href="#guide">攻略</a>
+        <a href="#products">助农好物</a>
+        <a href="#spots">景点</a>
+        <a href="#videos">视频</a>
+        <a href="#contact">关于</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="music-btn" id="music-btn" aria-label="播放背景音乐" title="背景音乐">
+          <svg class="music-icon-play" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55C7.79 13 6 14.79 6 17s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+          </svg>
+          <svg class="music-icon-pause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+          </svg>
+        </button>
+        <a href="#" class="header-action-link" id="open-ai-chat-text">AI 咨询</a>
+        <button type="button" class="ai-header-fab" id="open-ai-chat" aria-label="AI 智能咨询">
+          <img src="./images/ai.png" alt="AI 咨询" class="ai-header-fab-icon" loading="eager" />
+        </button>
+        <a href="https://shop178204989.taobao.com/?spm=pc_detail.30350276.shop_block.dshopinfo.35147dd6miDbA5" class="btn-primary-nav">淘宝</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 主视觉轮播 -->
+    <section class="hero" id="home">
+      <div class="carousel">
+        <div class="carousel-track">
+          <div class="slide active" style="background-image: url('https://wang-img-bed.oss-cn-beijing.aliyuncs.com/img/%E9%81%93%E8%A7%82.jpg')"></div>
+          <div class="slide" style="background-image: url('https://wang-img-bed.oss-cn-beijing.aliyuncs.com/img/%E5%A4%A9%E5%9D%9B%E6%9E%81%E9%A1%B6.png')"></div>
+          <div class="slide" style="background-image: url('https://wang-img-bed.oss-cn-beijing.aliyuncs.com/img/%E9%81%93%E5%A2%83%E5%B9%BF%E5%9C%BA.jpg')"></div>
+        </div>
+        <div class="carousel-overlay">
+          <div class="hero-caption">
+            <div class="hero-tags">
+              <span class="hero-tag">文旅助农</span>
+              <span class="hero-tag">乡村振兴</span>
+              <span class="hero-tag">愚公精神</span>
+            </div>
+            <h1 class="hero-title">智绘王屋 · 文旅助农</h1>
+            <p class="hero-subtitle">依托王屋山5A级景区资源，串联愚公村、迎门村、原庄村，以文旅赋能乡村振兴，让绿水青山变成金山银山。</p>
+            <div class="hero-buttons">
+              <a href="#villages" class="btn-hero btn-hero-primary">探索三村</a>
+              <a href="#products" class="btn-hero btn-hero-secondary">助农好物</a>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="carousel-btn prev" aria-label="上一张">‹</button>
+        <button type="button" class="carousel-btn next" aria-label="下一张">›</button>
+        <div class="carousel-dots" data-dot-icon="" data-dot-icon-active=""></div>
+      </div>
+    </section>
+
+    <!-- 快捷功能区 -->
+    <section class="quick-access">
+      <div class="quick-inner">
+        <a href="#overview" class="quick-item">
+          <span class="quick-icon-wrap"><img src="https://wang-img-bed.oss-cn-beijing.aliyuncs.com/img/jihaokaifangshijian.png" alt="概况" class="quick-icon" loading="lazy" /></span>
+          <span>概况</span>
+        </a>
+        <a href="#villages" class="quick-item">
+          <span class="quick-icon-wrap"><svg class="quick-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span>
+          <span>乡村文旅</span>
+        </a>
+        <a href="https://shop178204989.taobao.com/?spm=pc_detail.30350276.shop_block.dshopinfo.35147dd6miDbA5" class="quick-item">
+          <span class="quick-icon-wrap"><img src="https://wang-img-bed.oss-cn-beijing.aliyuncs.com/img/nav_c.png" alt="助农商城" class="quick-icon" loading="lazy" /></span>
+          <span>助农商城</span>
+        </a>
+        <a href="#map" class="quick-item">
+          <span class="quick-icon-wrap"><img src="https://wang-img-bed.oss-cn-beijing.aliyuncs.com/img/ditudaohang.png" alt="地图导航" class="quick-icon" loading="lazy" /></span>
+          <span>地图导航</span>
+        </a>
+        <a href="#guide" class="quick-item">
+          <span class="quick-icon-wrap"><img src="https://wang-img-bed.oss-cn-beijing.aliyuncs.com/img/lvyougonglve.png" alt="攻略" class="quick-icon" loading="lazy" /></span>
+          <span>攻略</span>
+        </a>
+        <a href="#" class="quick-item" id="quick-ai">
+          <span class="quick-icon-wrap"><img src="https://wang-img-bed.oss-cn-beijing.aliyuncs.com/img/AIzhinengfenxi.png" alt="AI 智能咨询" class="quick-icon" loading="lazy" /></span>
+          <span>AI 智能咨询</span>
+        </a>
+        <a href="#feedback" class="quick-item">
+          <span class="quick-icon-wrap"><img src="https://wang-img-bed.oss-cn-beijing.aliyuncs.com/img/icon_jianyifankui.png" alt="建议反馈" class="quick-icon" loading="lazy" /></span>
+          <span>建议反馈</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 概况（天气 + 开放信息） -->
+    <section class="info-section overview-section" id="overview">
+      <div class="container">
+        <div class="info-card overview-card">
+          <h2>概况</h2>
+          <p class="overview-lead">以下为济源王屋山一带参考实况。</p>
+
+          <div class="weather-strip" id="weather-strip" aria-live="polite">
+            <div class="weather-strip-inner">
+              <div class="weather-item weather-item-main">
+                <span class="weather-ico" id="weather-ico-main" aria-hidden="true"></span>
+                <span class="weather-line" id="weather-line-main">天气加载中…</span>
+              </div>
+              <div class="weather-item">
+                <span class="weather-ico" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                </span>
+                <span id="weather-uv">紫外线指数：—</span>
+              </div>
+              <div class="weather-item">
+                <span class="weather-ico" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v4H6zM6 10h12v11H6z"/></svg>
+                </span>
+                <span id="weather-dress">穿衣指数：—</span>
+              </div>
+              <div class="weather-item">
+                <span class="weather-ico" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h16M6 20V4l6-2 6 2v16"/></svg>
+                </span>
+                <span id="weather-wind">风力状况：—</span>
+              </div>
+              <div class="weather-item">
+                <span class="weather-ico" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v6M12 16v6M4 16c0-1.5 1.5-3 8-3s8 1.5 8 3"/></svg>
+                </span>
+                <span id="weather-humid">湿度：—</span>
+              </div>
+              <a href="https://www.weather.com.cn/weather/101181801.shtml" class="weather-more" target="_blank" rel="noopener noreferrer">更多天气</a>
+            </div>
+          </div>
+
+          <div class="overview-hours">
+            <p><strong>旺季（5月1日 - 9月30日）：</strong> 每日 8:00 - 18:00</p>
+            <p><strong>淡季（10月1日 - 次年4月30日）：</strong> 每日 8:30 - 17:30</p>
+            <p class="overview-note">每周一闭馆（法定节假日除外）· 停止入馆前 30 分钟停止售票</p>
+            <p class="overview-note">新品上架与促销活动请关注淘宝店铺或咨询 AI 客服。</p>
+          </div>
+          <a href="https://www.weather.com.cn/weather/101181801.shtml" class="btn-more btn-more-overview" target="_blank" rel="noopener noreferrer">查看济源详细预报</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 攻略：地理位置、风景名胜、特产美食、登山路线 -->
+    <section class="guide-section" id="guide">
+      <div class="container">
+        <h2 class="section-title">旅游攻略</h2>
+        <p class="guide-subtitle">精选路线，畅游王屋</p>
+
+        <div class="guide-intro">
+          <div class="guide-intro-block">
+            <h3>地理位置</h3>
+            <p>王屋山位于河南省济源市西北部，属太行山系，是中国古代九大名山之一，道教“天下第一洞天”。主峰天坛山海拔 1715 米，山势雄浑，自古为帝王祭天、文人寻仙之地。</p>
+          </div>
+          <div class="guide-intro-block">
+            <h3>风景名胜</h3>
+            <p>景区内拥有愚公移山故事发源地、阳台宫、总仙宫（天坛极顶）、太乙池、舍身崖、地质博物馆等众多人文与自然景观，四季景色各异，春赏山花、夏避酷暑、秋观红叶、冬览雪景。</p>
+          </div>
+          <div class="guide-intro-block">
+            <h3>特产美食</h3>
+            <p>当地特产包括王屋山珍、怀药、冬凌草、柿子醋等；美食有地道的豫西农家菜、山野菜与土鸡。选购特产可前往本站<a href="#products">助农好物</a>或淘宝店铺，助力乡村振兴。</p>
+          </div>
+        </div>
+
+        <div class="route-cards">
+          <article class="route-card">
+            <div class="route-card-img" style="background-image: url('https://images.unsplash.com/photo-1551632811-561732d1e306?w=600&q=80');">
+              <span class="route-tag">经典路线</span>
+              <div class="route-meta-top">
+                <span class="route-time">🕐 4-5小时</span>
+                <span class="route-diff">👤 挑战级</span>
+              </div>
+            </div>
+            <div class="route-card-body">
+              <h3>步行登山路线</h3>
+              <p class="route-detail">道境广场(售票处) → 王屋老街 → 上阳台帖 → 愚公故居 → 愚公移山像 → 地质博物馆 → 财神殿 → 灵官殿 → 玄坛殿 → 太乙池 → 舍身崖 → 总仙宫(天坛极顶)</p>
+              <div class="route-footer">
+                <span>全程约4-5小时 🕐</span>
+                <span>徒步难度：<span class="route-stars">★★★</span> 👤 挑战级</span>
+              </div>
+            </div>
+          </article>
+          <article class="route-card">
+            <div class="route-card-img" style="background-image: url('https://images.unsplash.com/photo-1519681393784-d120267933ba?w=600&q=80');">
+              <span class="route-tag highlight">推荐路线</span>
+              <div class="route-meta-top">
+                <span class="route-time">🕐 2-3小时</span>
+                <span class="route-diff">👤 中等难度</span>
+              </div>
+            </div>
+            <div class="route-card-body">
+              <h3>索道步行路线</h3>
+              <p class="route-detail">道境广场(售票处) → 地质博物馆 → 索道下站 → 索道上站 → 扶条阁 → 白皮松 → 紫薇长廊 → 清风台 → 休闲服务区 → 太乙池 → 舍身崖 → 总仙宫(天坛极顶)</p>
+              <div class="route-footer">
+                <span>全程约2-3小时 🕐</span>
+                <span>徒步难度：<span class="route-stars">★★</span> 👤 中等难度</span>
+              </div>
+            </div>
+          </article>
+          <article class="route-card">
+            <div class="route-card-img" style="background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=80');">
+              <span class="route-tag">轻松路线</span>
+              <div class="route-meta-top">
+                <span class="route-time">🕐 1.5-2小时</span>
+                <span class="route-diff">👤 轻松级</span>
+              </div>
+            </div>
+            <div class="route-card-body">
+              <h3>索道游览路线</h3>
+              <p class="route-detail">道境广场(售票处) → 地质博物馆 → 索道下站 → 索道上站 → 扶条阁 → 白皮松 → 紫薇长廊 → 时空隧道 → 飞天崖入口 → 清风台 → 休闲服务区 → 总仙宫(天坛极顶)</p>
+              <div class="route-footer">
+                <span>全程约1.5-2小时 🕐</span>
+                <span>徒步难度：<span class="route-stars">★</span> 👤 轻松级</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 内容分类 / 商品展示 -->
+    <section class="tiles-section" id="products">
+      <div class="container">
+        <h2 class="section-title">助农好物</h2>
+        <div class="tiles-grid">
+          <a href="https://item.taobao.com/item.htm?id=1021229637317&mi_id=0000hbuiDnImgB6IlpULSdIOQadwlY4FslaZoOGKrD8K3gc&spm=a21xtw.29178619.0.0&xxc=shop" class="tile">
+            <div class="tile-img" style="background-image: url('./images/111.jpg')"></div>
+            <h3>济源东凌草</h3>
+          </a>
+          <a href="https://item.taobao.com/item.htm?id=1022289132012&mi_id=00002SnJEWMz8JaLNSqnHxDhrP00oqJcC_A8dFHo2gLrLX8&spm=a21xtw.29178619.0.0&xxc=shop" class="tile">
+            <div class="tile-img" style="background-image: url('./images/66.webp')"></div>
+            <h3>王屋笔记本</h3>
+          </a>
+          <div class="tile center-tile">
+            <span class="brand-name">智绘王屋</span>
+            <span class="brand-sub">助农好物 · 乡村振兴</span>
+          </div>
+          <a href="https://item.taobao.com/item.htm?id=1021512261358&mi_id=0000W5eKYASPojHRDolh1UiTGSn9ptRdEqyw63AbFi2vmpg&spm=a21xtw.29178619.0.0&xxc=shop" class="tile">
+            <div class="tile-img" style="background-image: url('./images/3.jpg')"></div>
+            <h3>王屋钥匙扣</h3>
+          </a>
+          <a href="https://item.taobao.com/item.htm?id=1022010168148&mi_id=0000XpntAD_22lJQBr4iyRSeqXmQObTX9T3e7qU5gRGu4-E&spm=a21xtw.29178619.0.0&xxc=shop" class="tile">
+            <div class="tile-img" style="background-image: url('./images/52.jpg')"></div>
+            <h3>济源牛肉丸</h3>
+          </a>
+        </div>
+        <h3 class="specialty-subtitle">济源特产</h3>
+        <div class="product-cards specialty-grid">
+          <a href="https://item.taobao.com/item.htm?id=1021229637317&mi_id=0000hbuiDnImgB6IlpULSdIOQejplX864r1QZNBT7EXVjkk&spm=a21xtw.29178619.0.0&xxc=shop" class="product-card taobao-random">
+            <div class="product-card-img" style="background-image: url('./images/8.png')"></div>
+            <div class="product-card-info">
+              <p class="product-card-title"><span class="product-card-tag">淘宝</span> 冬凌草 济源特产</p>
+              <p class="product-card-extra">包邮</p>
+              <p class="product-card-price">¥30.0</p>
+            </div>
+          </a>
+          <a href="https://item.taobao.com/item.htm?id=1020138422690&mi_id=0000wu0zFCa_kk2EnVlXEYLKKc_TJYUKtU7LJfquQlEuRoA&spm=a21xtw.29178619.0.0&xxc=shop" class="product-card taobao-random">
+            <div class="product-card-img" style="background-image: url('./images/9.jpg')"></div>
+            <div class="product-card-info">
+              <p class="product-card-title"><span class="product-card-tag">淘宝</span> 愚公 土炒馍</p>
+              <p class="product-card-extra">满99减10</p>
+              <p class="product-card-price">¥12</p>
+            </div>
+          </a>
+          <a href="https://item.taobao.com/item.htm?id=1022010168148&mi_id=0000-dJgjV963-Rnl7qlACqGyG4GjL5wsBNTxVh6165a5ok&spm=a21xtw.29178619.0.0&xxc=shop" class="product-card taobao-random">
+            <div class="product-card-img" style="background-image: url('./images/7.jpg')"></div>
+            <div class="product-card-info">
+              <p class="product-card-title"><span class="product-card-tag">淘宝</span> 牛肉丸 济源特产</p>
+              <p class="product-card-extra">包邮</p>
+              <p class="product-card-price">¥30.0</p>
+            </div>
+          </a>
+          <a href="https://item.taobao.com/item.htm?id=1022403736806&mi_id=0000dYyCE-ha_WyBAlM4cgEnnKerWPw3ngeDrD5TaNwRxDs&spm=a21xtw.29178619.0.0&xxc=shop" class="product-card taobao-random">
+            <div class="product-card-img" style="background-image: url('./images/2.jpg')"></div>
+            <div class="product-card-info">
+              <p class="product-card-title"><span class="product-card-tag">淘宝</span> 冰爆爽 王屋山</p>
+              <p class="product-card-extra">满100减50</p>
+              <p class="product-card-price">¥3.0</p>
+            </div>
+          </a>
+        </div>
+        <h3 class="specialty-subtitle">文创</h3>
+        <div class="product-cards specialty-grid">
+          <a href="https://item.taobao.com/item.htm?id=1020620774346&mi_id=0000V_Y06c_mHyRxgApIn9iPvjwR2_ADTeKNOrxJUzUSYdA&spm=a21xtw.29178619.0.0&xxc=shop" class="product-card taobao-random">
+            <div class="product-card-img" style="background-image: url('./images/6.jpg')"></div>
+            <div class="product-card-info">
+              <p class="product-card-title"><span class="product-card-tag">淘宝</span> 文创好物 王屋山手提袋</p>
+              <p class="product-card-extra">包邮</p>
+              <p class="product-card-price">¥15.0</p>
+            </div>
+          </a>
+          <a href="https://item.taobao.com/item.htm?id=1021619221760&mi_id=0000F2wY4yoaNhDQtD-kMaZKlStGlGqMm-2oYDRnP2ljjfI&spm=a21xtw.29178619.0.0&xxc=shop" class="product-card taobao-random">
+            <div class="product-card-img" style="background-image: url('./images/5.jpg')"></div>
+            <div class="product-card-info">
+              <p class="product-card-title"><span class="product-card-tag">淘宝</span> 文创好物 王屋山冰箱贴</p>
+              <p class="product-card-extra">满99减10</p>
+              <p class="product-card-price">¥5.0</p>
+            </div>
+          </a>
+          <a href="https://item.taobao.com/item.htm?id=1022289132012&mi_id=0000g1VRKu-BdOmSloAZxt-QnnD0CbBG9yaxgqKTAmFiAsM&spm=a21xtw.29178619.0.0&xxc=shop" class="product-card taobao-random">
+            <div class="product-card-img" style="background-image: url('./images/26.png')"></div>
+            <div class="product-card-info">
+              <p class="product-card-title"><span class="product-card-tag">淘宝</span> 文创好物 王屋山笔记本</p>
+              <p class="product-card-extra">包邮</p>
+              <p class="product-card-price">¥2.0</p>
+            </div>
+          </a>
+          <a href="https://item.taobao.com/item.htm?id=1021618089711&mi_id=0000-FBpLKm6GSvbjOzsjvbBoQUeR2ymtrxa6FHPkmLnGTM&spm=a21xtw.29178619.0.0&xxc=shop" class="product-card taobao-random">
+            <div class="product-card-img" style="background-image: url('./images/25.png')"></div>
+            <div class="product-card-info">
+              <p class="product-card-title"><span class="product-card-tag">淘宝</span> 文创好物 王屋山玻璃杯</p>
+              <p class="product-card-extra">满100减50</p>
+              <p class="product-card-price">¥20.0</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 热销推荐（与精选好物同风格） -->
+    <section class="tiles-section">
+      <div class="container">
+        <h2 class="section-title">热销推荐</h2>
+        <div class="tiles-grid">
+          <a href="https://item.taobao.com/item.htm?id=1022403736806&mi_id=0000dYyCE-ha_WyBAlM4cgEnnOnamsFH55CjblP-oYfgkbc&spm=a21xtw.29178619.0.0&xxc=shop" class="tile">
+            <div class="tile-img" style="background-image: url('./images/2.jpg')"></div>
+            <h3>冰爆爽</h3>
+          </a>
+          <a href="https://item.taobao.com/item.htm?id=1021512261358&mi_id=0000_CpzpbzASOmyTtfH46VVeY827BVoPcQF29ser7xgkO0&spm=a21xtw.29178619.0.0&xxc=shop" class="tile">
+            <div class="tile-img" style="background-image: url('./images/3.jpg')"></div>
+            <h3>钥匙扣</h3>
+          </a>
+          <div class="tile center-tile">
+            <span class="brand-name">智绘王屋</span>
+            <span class="brand-sub">助农好物 · 乡村振兴</span>
+          </div>
+          <a href="https://item.taobao.com/item.htm?id=1020138422690&mi_id=0000wu0zFCa_kk2EnVlXEYLKKQkQtQpJ1h2oeMwl_3Erwzo&spm=a21xtw.29178619.0.0&xxc=shop" class="tile">
+            <div class="tile-img" style="background-image: url('./images/27.jpg')"></div>
+            <h3>土炒馍</h3>
+          </a>
+          <a href="https://item.taobao.com/item.htm?id=1022010168148&mi_id=0000-dJgjV963-Rnl7qlACqGyG4GjL5wsBNTxVh6165a5ok&spm=a21xtw.29178619.0.0&xxc=shop" class="tile">
+            <div class="tile-img" style="background-image: url('./images/9.jpg')"></div>
+            <h3>牛肉丸</h3>
+          </a>
+        </div>
+        <h3 class="specialty-subtitle">文创</h3>
+        <div class="product-cards specialty-grid">
+          <a href="https://item.taobao.com/item.htm?id=1021512261358&mi_id=0000_CpzpbzASOmyTtfH46VVeTpHqG5RoRhqwx3X-JT0BYc&spm=a21xtw.29178619.0.0&xxc=shop" class="product-card taobao-random">
+            <div class="product-card-img" style="background-image: url('./images/4.jpg')"></div>
+            <div class="product-card-info">
+              <p class="product-card-title"><span class="product-card-tag">淘宝</span>王屋山周边 钥匙扣</p>
+              <p class="product-card-extra">包邮</p>
+              <p class="product-card-price">¥5.0</p>
+            </div>
+          </a>
+          <a href="https://item.taobao.com/item.htm?id=1021618089711&mi_id=0000e0-JjyKl7BfcBB5RdHObuUeQ2tog28JIbScExoecAdc&spm=a21xtw.29178619.0.0&xxc=shop" class="product-card taobao-random">
+            <div class="product-card-img" style="background-image: url('./images/1.jpg')"></div>
+            <div class="product-card-info">
+              <p class="product-card-title"><span class="product-card-tag">淘宝</span>王屋山周边 玻璃杯</p>
+              <p class="product-card-extra">满99减10</p>
+              <p class="product-card-price">¥20.0</p>
+            </div>
+          </a>
+          <a href="https://item.taobao.com/item.htm?id=1021619221760&mi_id=0000F2wY4yoaNhDQtD-kMaZKlVrOPsONzb05Sd0wIRT34VQ&spm=a21xtw.29178619.0.0&xxc=shop" class="product-card taobao-random">
+            <div class="product-card-img" style="background-image: url('./images/22.png')"></div>
+            <div class="product-card-info">
+              <p class="product-card-title"><span class="product-card-tag">淘宝</span>王屋山周边 冰箱贴</p>
+              <p class="product-card-extra">包邮</p>
+              <p class="product-card-price">¥5.0</p>
+            </div>
+          </a>
+          <a href="https://item.taobao.com/item.htm?id=1020620774346&mi_id=0000V_Y06c_mHyRxgApIn9iPvrlBqZs1GKhouzTzAoEsKus&spm=a21xtw.29178619.0.0&xxc=shop" class="product-card taobao-random">
+            <div class="product-card-img" style="background-image: url('./images/6.jpg')"></div>
+            <div class="product-card-info">
+              <p class="product-card-title"><span class="product-card-tag">淘宝</span> 王屋山周边 手提袋</p>
+              <p class="product-card-extra">满100减50</p>
+              <p class="product-card-price">¥15.0</p>
+            </div>
+          </a>
+        </div>
+        <div class="feat-actions">
+          <a href="https://shop178204989.taobao.com/?spm=a21n57.shop_search.0.0.1e7d43fbPaPyuV" class="btn-explore">探索更多 · 进入淘宝店铺</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 地图导航 -->
+    <section class="info-section" id="map">
+      <div class="container">
+        <div class="info-card">
+          <h2>地图导航</h2>
+          <p>景区地址：河南省济源市王屋镇王屋山风景区。</p>
+          <div class="map-embed-wrap" id="map-container"></div>
+          <p class="muted">地图中心：王屋山风景区（河南省济源市）。可拖拽、缩放查看；点击标记可打开导航。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 景点介绍 -->
+    <section class="spot-intro-section" id="spots">
+      <div class="container">
+        <h2 class="section-title">景点介绍</h2>
+        <p class="spot-intro-lead">王屋山 · 人文与自然交融</p>
+        <div class="spot-intro-list" role="list">
+          <article class="spot-intro-row" role="listitem">
+            <div
+              class="spot-intro-img"
+              style="background-image: url('https://wang-img-bed.oss-cn-beijing.aliyuncs.com/img/%E5%A4%A9%E5%9D%9B%E6%9E%81%E9%A1%B6.png')"
+              role="img"
+              aria-label="天坛极顶风光"
+            ></div>
+            <div class="spot-intro-body">
+              <h3 class="spot-intro-heading">
+                总仙宫 <span class="spot-intro-sub">天坛极顶</span>
+              </h3>
+              <p class="spot-intro-desc">
+                总仙宫坐落于王屋山主峰天坛极顶一带，登临可俯瞰层峦叠翠，感受「天下第一洞天」的雄浑气象。晨昏之际云气流转，尤宜摄影与静心游览。
+              </p>
+              <p class="spot-intro-author">作者：智绘王屋</p>
+            </div>
+          </article>
+          <article class="spot-intro-row" role="listitem">
+            <div
+              class="spot-intro-img"
+              style="background-image: url('https://wang-img-bed.oss-cn-beijing.aliyuncs.com/img/%E9%81%93%E8%A7%82.jpg')"
+              role="img"
+              aria-label="道观古建"
+            ></div>
+            <div class="spot-intro-body">
+              <h3 class="spot-intro-heading">
+                阳台宫 <span class="spot-intro-sub">千年古建</span>
+              </h3>
+              <p class="spot-intro-desc">
+                阳台宫是王屋山重要的道教宫观遗存，殿宇层叠、碑刻与古树相映成趣。漫步其间，可品读建筑形制与道教文化，适合与「旅游攻略」中的步行路线结合安排。
+              </p>
+              <p class="spot-intro-author">作者：智绘王屋</p>
+            </div>
+          </article>
+          <article class="spot-intro-row" role="listitem">
+            <div
+              class="spot-intro-img"
+              style="background-image: url('https://wang-img-bed.oss-cn-beijing.aliyuncs.com/img/%E9%81%93%E5%A2%83%E5%B9%BF%E5%9C%BA.jpg')"
+              role="img"
+              aria-label="道境广场"
+            ></div>
+            <div class="spot-intro-body">
+              <h3 class="spot-intro-heading">
+                道境广场 <span class="spot-intro-sub">愚公故里</span>
+              </h3>
+              <p class="spot-intro-desc">
+                道境广场是进入景区的重要门户，愚公移山传说在此代代相传。由此可衔接王屋老街、愚公故居与地质博物馆，是开启一日游或两日游行程的理想起点。
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 三村文旅：愚公村·原庄村·迎门村 -->
+    <section class="villages-section" id="villages">
+      <div class="container">
+        <h2 class="section-title">王屋三村 · 文旅助农</h2>
+        <p class="villages-intro">愚公移山精神发源地 · 国家5A级景区腹地 · 豫西北乡村振兴标杆</p>
+        
+        <!-- 核心定位 -->
+        <div class="villages-overview">
+          <div class="village-overview-card">
+            <div class="village-badge">核心定位</div>
+            <h3>以「愚公移山精神」为魂</h3>
+            <p>依托王屋山5A级景区，串联三村特色资源，打造"景区引流+乡村体验+助农消费"的文旅助农新模式</p>
+          </div>
+        </div>
+
+        <!-- 三村卡片 -->
+        <div class="villages-cards">
+          <!-- 愚公村 -->
+          <article class="village-card-mini">
+            <img src="./images/bb.jpeg" alt="愚公村·阳台宫" class="village-card-img" loading="lazy" />
+            <div class="village-card-content">
+              <div class="village-card-icon">🌿</div>
+              <div class="village-card-header">
+                <h3>愚公村</h3>
+                <span class="village-card-tag">文化研学·红色教育</span>
+              </div>
+              <div class="village-card-features">
+                <div class="feature-item">
+                  <span class="feature-icon">🏛️</span>
+                  <span>阳台宫·愚公故居</span>
+                </div>
+                <div class="feature-item">
+                  <span class="feature-icon">📚</span>
+                  <span>红色教育基地</span>
+                </div>
+                <div class="feature-item">
+                  <span class="feature-icon">🥟</span>
+                  <span>愚公土馍·非遗美食</span>
+                </div>
+              </div>
+              <div class="village-card-stats">
+                <span class="stat">森林覆盖率85%</span>
+                <span class="stat">70%村民从事旅游</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 迎门村 -->
+          <article class="village-card-mini">
+            <img src="./images/aa.jpeg" alt="迎门村·千年银杏" class="village-card-img" loading="lazy" />
+            <div class="village-card-content">
+              <div class="village-card-icon">🏡</div>
+              <div class="village-card-header">
+                <h3>迎门村</h3>
+                <span class="village-card-tag">古村民宿·网红打卡</span>
+              </div>
+              <div class="village-card-features">
+                <div class="feature-item">
+                  <span class="feature-icon">🌳</span>
+                  <span>2500年古银杏树</span>
+                </div>
+                <div class="feature-item">
+                  <span class="feature-icon">🏠</span>
+                  <span>小有洞天民宿</span>
+                </div>
+                <div class="feature-item">
+                  <span class="feature-icon">🛍️</span>
+                  <span>王屋老街·文创街区</span>
+                </div>
+              </div>
+              <div class="village-card-stats">
+                <span class="stat">50+精品民宿</span>
+                <span class="stat">年接待10万+游客</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 原庄村 -->
+          <article class="village-card-mini">
+            <img src="./images/cc.jpeg" alt="原庄村·乡村风光" class="village-card-img" loading="lazy" />
+            <div class="village-card-content">
+              <div class="village-card-icon">🌾</div>
+              <div class="village-card-header">
+                <h3>原庄村</h3>
+                <span class="village-card-tag">乡愁度假·助农采摘</span>
+              </div>
+              <div class="village-card-features">
+                <div class="feature-item">
+                  <span class="feature-icon">☕</span>
+                  <span>后院花语咖啡馆</span>
+                </div>
+                <div class="feature-item">
+                  <span class="feature-icon">🎨</span>
+                  <span>写生创作基地</span>
+                </div>
+                <div class="feature-item">
+                  <span class="feature-icon">🍒</span>
+                  <span>黄甘李采摘园</span>
+                </div>
+              </div>
+              <div class="village-card-stats">
+                <span class="stat">投资6000万</span>
+                <span class="stat">200亩连翘基地</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 助农特产展示 -->
+        <div class="village-products">
+          <h3 class="route-title">🛒 三村助农特产</h3>
+          <div class="products-grid">
+            <a href="https://item.taobao.com/item.htm?id=1022010168148&mi_id=0000-dJgjV963-Rnl7qlACqGyJD0phGjh2thlqp8NlbzSgU&spm=a21xtw.29178619.0.0&xxc=shop" target="_blank" class="product-item">
+              <img src="./images/52.jpg" alt="牛肉丸" class="product-img" loading="lazy" />
+              <div class="product-info">
+                <h4>牛肉丸</h4>
+                <p class="product-desc">国家地理标志产品，营养丰富</p>
+                <span class="product-tag">助农产品</span>
+              </div>
+            </a>
+            <a href="https://item.taobao.com/item.htm?id=1020138422690&mi_id=0000wu0zFCa_kk2EnVlXEYLKKQQDKAovPNC5s_ND5hE4bOs&spm=a21xtw.29178619.0.0&xxc=shop" target="_blank" class="product-item">
+              <img src="./images/27.jpg" alt="愚公土馍" class="product-img" loading="lazy" />
+              <div class="product-info">
+                <h4>土炒馍</h4>
+                <p class="product-desc">省级非物质文化遗产，用王屋山观音土炒制</p>
+                <span class="product-tag">非遗美食</span>
+              </div>
+            </a>
+            <a href="https://item.taobao.com/item.htm?id=1021229637317&mi_id=0000hbuiDnImgB6IlpULSdIOQXHQ8kT_RD4V6SmYTvYZZa8&spm=a21xtw.29178619.0.0&xxc=shop" target="_blank" class="product-item">
+              <img src="./images/111.jpg" alt="冬凌草" class="product-img" loading="lazy" />
+              <div class="product-info">
+                <h4>冬凌草</h4>
+                <p class="product-desc">国家地理标志保护产品</p>
+                <span class="product-tag">助农产品</span>
+              </div>
+            </a>
+            <a href="https://item.taobao.com/item.htm?id=1020620774346&mi_id=0000V_Y06c_mHyRxgApIn9iPvmQFWU6akqjp7dC5yrbDXdg&spm=a21xtw.29178619.0.0&xxc=shop" target="_blank" class="product-item">
+              <img src="./images/6.jpg" alt="手提袋" class="product-img" loading="lazy" />
+              <div class="product-info">
+                <h4>手提袋</h4>
+                <p class="product-desc">乡村助农文创手提袋</p>
+                <span class="product-tag">助农礼品袋</span>
+              </div>
+            </a>
+            <a href="https://item.taobao.com/item.htm?id=1021512261358&mi_id=0000_CpzpbzASOmyTtfH46VVefU7V-qgLxyfKNFowqST7u0&spm=a21xtw.29178619.0.0&xxc=shop" target="_blank" class="product-item">
+              <img src="./images/3.jpg" alt="钥匙扣" class="product-img" loading="lazy" />
+              <div class="product-info">
+                <h4>钥匙扣</h4>
+                <p class="product-desc">乡村文旅小礼品</p>
+                <span class="product-tag">乡村纪念挂件</span>
+              </div>
+            </a>
+            <a href="https://item.taobao.com/item.htm?id=1022289132012&mi_id=00002SnJEWMz8JaLNSqnHxDhrG4-VzntssdptosgC_4HqJM&spm=a21xtw.29178619.0.0&xxc=shop" target="_blank" class="product-item">
+              <img src="./images/66.webp" alt="记事本" class="product-img" loading="lazy" />
+              <div class="product-info">
+                <h4>记事本</h4>
+                <p class="product-desc">文旅助农文具</p>
+                <span class="product-tag">助农文创本册</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- 三村联动线路 -->
+        <div class="village-routes">
+          <h3 class="route-title">🗺️ 三村联动文旅线路</h3>
+          
+          <div class="route-card">
+            <h4>一日游精品线路</h4>
+            <p>愚公村（文化研学）→ 迎门村（古村民宿）→ 原庄村（休闲采摘）</p>
+          </div>
+          
+          <div class="route-card">
+            <h4>二日游深度线路</h4>
+            <p>D1：愚公村红色研学 + 迎门村民宿夜游 | D2：千年银杏祈福 + 原庄村采摘助农</p>
+          </div>
+          
+          <p style="text-align: center; color: #7a6430; margin-top: 1rem;">💡 如需个性化路线规划，请咨询右上角AI助手</p>
+        </div>
+
+
+
+
+      </div>
+    </section>
+
+    <!-- 愚公村宣传视频 -->
+    <section class="video-section" id="videos">
+      <div class="container">
+        <h2 class="section-title">愚公村 · 宣传视频</h2>
+        <p class="video-intro">感受愚公移山精神发源地的风土人情与文化底蕴</p>
+
+        <div class="video-grid">
+          <!-- 村史馆图片轮播 -->
+          <div class="video-card">
+            <div class="video-wrap">
+              <div class="slideshow" id="slideshow-cunshiguan">
+                <img src="./images2/cunshiguan1.jpg" alt="村史馆" class="slide-img active" />
+                <img src="./images2/cunshiguan2.jpg" alt="村史馆" class="slide-img" />
+                <img src="./images2/cunshiguan3.jpg" alt="村史馆" class="slide-img" />
+                <img src="./images2/cunshiguan4.jpg" alt="村史馆" class="slide-img" />
+                <img src="./images2/cunshiguan5.jpg" alt="村史馆" class="slide-img" />
+                <img src="./images2/cunshiguan6.jpg" alt="村史馆" class="slide-img" />
+                <img src="./images2/cunshiguan7.jpg" alt="村史馆" class="slide-img" />
+                <img src="./images2/cunshiguan8.jpg" alt="村史馆" class="slide-img" />
+                <img src="./images2/cunshiguan9.jpg" alt="村史馆" class="slide-img" />
+                <img src="./images2/cunshiguan10.webp" alt="村史馆" class="slide-img" />
+                <div class="slide-controls">
+                  <button type="button" class="slide-btn slide-prev" aria-label="上一张">&#8249;</button>
+                  <button type="button" class="slide-btn slide-next" aria-label="下一张">&#8250;</button>
+                </div>
+                <div class="slide-dots" id="dots-cunshiguan"></div>
+              </div>
+            </div>
+            <div class="video-info">
+              <h4>愚公村 · 村史馆</h4>
+              <p>一个故事，一个村庄，一段历史，一个信念，一种精神</p>
+              <button type="button" class="detail-toggle" data-target="detail-1">查看详情</button>
+              <div class="video-detail" id="detail-1">
+                <p>愚公村村史馆记录了村庄从愚公移山传说到现代乡村振兴的完整历程。馆内陈列了村民口述的"愚公移山"传说，还原当地文化记忆；展示了返乡创业青年的奋斗故事，展现乡村发展活力；同时串联起村史馆相关历史场景素材，呈现愚公精神的传承脉络。这里不仅是一座村庄的记忆，更是愚公移山精神的活态传承基地。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 视频2 -->
+          <div class="video-card">
+            <div class="video-wrap">
+              <video
+                src="./images/video2.mp4"
+                poster="./images/aa.jpeg"
+                preload="metadata"
+                controls
+                playsinline
+              ></video>
+            </div>
+            <div class="video-info">
+              <h4>愚公村 · 非遗土馍</h4>
+              <p>省级非物质文化遗产，用王屋山观音土炒制的传统美食</p>
+              <button type="button" class="detail-toggle" data-target="detail-2">查看详情</button>
+              <div class="video-detail" id="detail-2">
+                <p>土馍是河南省省级非物质文化遗产，以王屋山特有的观音土为原料，经传统工艺炒制而成。团队深入愚公村，走访土馍制作人，记录技艺传承故事，从选土、筛土、和面到炒制的每一道工序，都凝聚着几代人的智慧与匠心。这一独特的非遗美食不仅是当地的味觉记忆，更是乡村振兴中文化传承的重要载体。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 视频3 -->
+          <div class="video-card">
+            <div class="video-wrap">
+              <video
+                src="./images/video3.mp4"
+                poster="./images/cc.jpeg"
+                preload="metadata"
+                controls
+                playsinline
+              ></video>
+            </div>
+            <div class="video-info">
+              <h4>愚公村 · 乡村文旅</h4>
+              <p>依托王屋山5A级景区，打造文旅助农新模式</p>
+              <button type="button" class="detail-toggle" data-target="detail-3">查看详情</button>
+              <div class="video-detail" id="detail-3">
+                <p>依托王屋山5A级景区资源，愚公村探索出"景区引流+乡村体验+助农消费"的文旅助农新模式。目前已推动6家优质民宿入驻"智绘王屋行"小程序平台，涵盖阳台宫、愚公故居等人文景点，以及红色教育基地、非遗美食体验等特色项目。未来将覆盖济源市3个核心文旅乡镇，力争50家以上商家入驻，让绿水青山变成金山银山。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 建议反馈 -->
+    <section class="feedback-section" id="feedback">
+      <div class="container">
+        <h2 class="section-title">建议反馈</h2>
+        <div class="feedback-grid">
+          <div class="feedback-card">
+            <div class="feedback-icon">💬</div>
+            <h4>AI 智能咨询</h4>
+            <p>随时为您解答景点、民宿、美食等问题</p>
+            <button type="button" class="feedback-btn" id="feedback-ai">立即咨询</button>
+          </div>
+          <div class="feedback-card">
+            <div class="feedback-icon">📱</div>
+            <h4>关注与反馈</h4>
+            <p>关注微信公众号或抖音号，获取最新动态并留言反馈</p>
+            <a href="#contact" class="feedback-btn feedback-btn-outline">查看二维码</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 媒体报道 -->
+    <section class="media-section" id="media">
+      <div class="container">
+        <h2 class="section-title">媒体报道</h2>
+        <p class="video-intro">项目受到主流媒体关注与报道</p>
+        <div class="media-grid">
+          <a href="https://m.tech.china.com/mtz/touzi/2025/1113/202395.html" target="_blank" rel="noopener noreferrer" class="media-card">
+            <div class="media-badge">中华网</div>
+            <h4>云载愚光赴山海，智绘山乡启新程</h4>
+            <p>"云载愚光，智绘山乡"三下乡乡村振兴促进团，携"智绘王屋行"小程序及配套网页设计项目，正式踏上挑战杯创新创业大赛的征程。</p>
+            <div class="media-highlights">
+              <span class="media-tag">6家民宿入驻</span>
+              <span class="media-tag">50+商家规划</span>
+              <span class="media-tag">智慧文旅</span>
+            </div>
+            <span class="media-link">阅读全文 →</span>
+          </a>
+          <div class="media-card media-card-achievements">
+            <div class="media-badge">项目成果</div>
+            <h4>智绘王屋 · 实践亮点</h4>
+            <div class="achievement-list">
+              <div class="achievement-item">
+                <span class="achievement-num">6</span>
+                <span class="achievement-text">家优质民宿已入驻平台</span>
+              </div>
+              <div class="achievement-item">
+                <span class="achievement-num">3</span>
+                <span class="achievement-text">村联动文旅线路</span>
+              </div>
+              <div class="achievement-item">
+                <span class="achievement-num">10+</span>
+                <span class="achievement-text">种助农特产上线</span>
+              </div>
+              <div class="achievement-item">
+                <span class="achievement-num">AI</span>
+                <span class="achievement-text">智能咨询实时服务</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 团队介绍 -->
+    <section class="team-section" id="team">
+      <div class="container">
+        <h2 class="section-title">关于我们</h2>
+        <div class="team-card">
+          <div class="team-header">
+            <div class="team-badge">河南大学</div>
+            <h3>「云载愚光，智绘山乡」乡村振兴促进团</h3>
+          </div>
+          <div class="team-body">
+            <p>本项目由河南大学师生团队打造，依托王屋山5A级景区资源，以"智慧文旅赋能乡村振兴"为核心理念，开发"智绘王屋行"小程序及配套网页平台。</p>
+            <p>团队深入愚公村、迎门村、原庄村三村实地调研，走访村民、对话乡村干部、记录非遗技艺，将调研成果转化为数字化服务工具，打造"景区引流+乡村体验+助农消费"的文旅助农新模式。</p>
+          </div>
+          <div class="team-tags">
+            <span>乡村振兴</span>
+            <span>智慧文旅</span>
+            <span>数字赋能</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer" id="contact">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="logo-text">智绘王屋</span>
+          <p>智绘王屋，助农兴村，好物直达</p>
+          <div class="qrcodes">
+            <div class="qrcode-item">
+                <div class="qrcode-placeholder" style="background-image: url('./images/weixin.jpg'); background-size: cover; background-position: center;">
+                </div>
+              <span>微信关注</span>
+            </div>
+            <div class="qrcode-item">
+                <div class="qrcode-placeholder" style="background-image: url('./images/douyin.jpg'); background-size: cover; background-position: center;">
+                </div>
+            <span>抖音视频</span>
+            </div>
+          </div>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>概览</h4>
+            <a href="#guide">品牌介绍</a>
+            <a href="#spots">景点介绍</a>
+            <a href="#overview">概况</a>
+            <a href="#media">媒体报道</a>
+          </div>
+          <div class="footer-col">
+            <h4>购物</h4>
+            <a href="https://shop178204989.taobao.com/?spm=pc_detail.30350276.shop_block.dshopinfo.35147dd6miDbA5">淘宝店铺</a>
+            <a href="#products">好物分类</a>
+          </div>
+          <div class="footer-col">
+            <h4>服务</h4>
+            <a href="#" id="footer-ai">AI 智能咨询</a>
+            <a href="#feedback">建议反馈</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 智绘王屋 · 购买请跳转淘宝店铺</p>
+        <p class="muted">河南大学「智绘王屋」乡村振兴数字赋能项目</p>
+      </div>
+    </footer>
+  </main>
+
+
+  <!-- AI 智能咨询浮窗 -->
+  <div class="ai-chat-widget" id="ai-chat-widget" aria-hidden="true">
+    <div class="ai-chat-header">
+      <img src="./images/ai.png" alt="AI 助手" class="ai-chat-avatar" loading="lazy" />
+      <span>AI 智能咨询</span>
+      <button type="button" class="ai-chat-close" id="close-ai-chat" aria-label="关闭">×</button>
+    </div>
+    <div class="ai-chat-body">
+      <div class="ai-messages" id="ai-messages">
+        <div class="ai-msg bot">
+          <p>您好！我是智绘王屋的 AI 助手。可以问我：<br/>· 当地游玩安排与景点推荐<br/>· 预算与行程规划<br/>· 住宿与房间推荐<br/>· 美食与购物建议<br/>也可以上传或拍摄图片，我来识别景点、美食或民宿！</p>
+        </div>
+      </div>
+
+      <!-- 图片预览区 -->
+      <div class="ai-image-preview" id="ai-image-preview" hidden aria-hidden="true">
+        <img id="ai-preview-img" src="" alt="预览" />
+        <button type="button" class="ai-preview-remove" id="ai-preview-remove" aria-label="移除图片">×</button>
+      </div>
+
+      <form class="ai-chat-form" id="ai-chat-form">
+        <!-- 快捷问题按钮 -->
+        <div class="ai-quick-questions" id="ai-quick-questions">
+          <button type="button" class="ai-quick-question" data-question="当地有哪些好玩的景点？">
+            当地景点推荐
+          </button>
+          <button type="button" class="ai-quick-question" data-question="推荐一下当地的美食">
+            当地美食推荐
+          </button>
+          <button type="button" class="ai-quick-question" data-question="我想住民宿，有什么推荐？">
+            民宿推荐
+          </button>
+        </div>
+        
+        <!-- 豆包风格输入栏 -->
+        <div class="ai-toolbar">
+          <!-- 左侧：上传图片 -->
+          <label class="ai-upload-btn" for="ai-image-input" title="上传或拍摄图片">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+          </label>
+          <input type="file" id="ai-image-input" accept="image/*" style="display:none" />
+          
+          <!-- 中间：输入框 -->
+          <div class="ai-input-container" id="ai-input-container">
+            <input type="text" id="ai-input" placeholder="输入您的问题，按Enter发送..." autocomplete="off" />
+            <!-- 推荐问题 -->
+            <div class="ai-recommendations" id="ai-recommendations" hidden>
+              <div class="ai-recommendation-list" id="ai-recommendation-list"></div>
+            </div>
+          </div>
+          
+          <!-- 右侧：发送按钮 -->
+          <div class="ai-right-actions">
+            <!-- 发送按钮 -->
+            <button type="submit" class="ai-send-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <line x1="22" y1="2" x2="11" y2="13"/>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 背景音乐 -->
+  <audio id="bg-music" loop preload="none">
+    <source src="./images/bgm.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- 返回顶部 -->
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="返回顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </button>
+
+  <!-- 微信浏览器检测和修复 -->
+  <script>
+    (function() {
+      var isWeixin = /MicroMessenger/i.test(navigator.userAgent);
+      var isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+
+      if (isWeixin) {
+        // 添加微信浏览器标记类
+        document.documentElement.classList.add('weixin-browser');
+        document.body.classList.add('weixin-browser');
+
+        // 强制刷新样式 - 防止缓存
+        var links = document.querySelectorAll('link[rel="stylesheet"]');
+        links.forEach(function(link) {
+          var href = link.getAttribute('href');
+          if (href && !href.match(/[?&]t=/)) {
+            link.setAttribute('href', href + (href.indexOf('?') > -1 ? '&' : '?') + 't=' + Date.now());
+          }
+        });
+
+        // DOM加载完成后强制修复样式
+        function forceFixStyles() {
+          // 强制显示AI咨询文字
+          var aiText = document.getElementById('open-ai-chat-text');
+          if (aiText) {
+            aiText.style.cssText = 'display: inline-block !important; visibility: visible !important; opacity: 1 !important; color: #ffffff !important; font-size: 0.8rem !important; margin-left: 0.4rem !important; white-space: nowrap !important;';
+          }
+
+          // 强制显示AI按钮
+          var aiBtn = document.getElementById('open-ai-chat');
+          if (aiBtn) {
+            aiBtn.style.cssText = 'display: flex !important; visibility: visible !important; opacity: 1 !important; width: 44px !important; height: 44px !important; align-items: center !important; justify-content: center !important;';
+          }
+
+          // 强制显示AI图标
+          var aiIcon = document.querySelector('.ai-header-fab-icon');
+          if (aiIcon) {
+            aiIcon.style.cssText = 'display: block !important; visibility: visible !important; opacity: 1 !important; width: 40px !important; height: 40px !important;';
+          }
+
+          // 强制显示音乐按钮
+          var musicBtn = document.getElementById('music-btn');
+          if (musicBtn) {
+            musicBtn.style.cssText = 'display: flex !important; visibility: visible !important; opacity: 1 !important;';
+          }
+
+          // 移动端强制修复弹框大小
+          if (isMobile && window.innerWidth <= 768) {
+            var chatWidget = document.querySelector('.ai-chat-widget');
+            if (chatWidget) {
+              chatWidget.style.cssText = 'position: fixed !important; bottom: 1rem !important; right: 0.75rem !important; left: 0.75rem !important; width: auto !important; height: 75vh !important; max-height: 650px !important; min-height: 400px !important; display: flex !important;';
+            }
+          }
+          // 小屏设备进一步缩小
+          if (isMobile && window.innerWidth <= 480) {
+            var chatWidget = document.querySelector('.ai-chat-widget');
+            if (chatWidget) {
+              chatWidget.style.cssText = 'position: fixed !important; bottom: 0.75rem !important; right: 0.5rem !important; left: 0.5rem !important; width: auto !important; height: 70vh !important; max-height: 550px !important; min-height: 350px !important; display: flex !important;';
+            }
+          }
+        }
+        // 页面加载完成后执行修复
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', forceFixStyles);
+        } else {
+          forceFixStyles();
+        }
+        // 延迟再次执行，确保微信浏览器完全渲染
+        setTimeout(forceFixStyles, 100);
+        setTimeout(forceFixStyles, 500);
+        setTimeout(forceFixStyles, 1000);
+
+        // 微信音频解锁（iOS微信需要用户触摸后才能播放音频）
+        var audioUnlocked = false;
+        function unlockAudio() {
+          if (audioUnlocked) return;
+          audioUnlocked = true;
+          var bgMusic = document.getElementById('bg-music');
+          if (bgMusic) {
+            bgMusic.play().then(function () {
+              bgMusic.pause();
+              bgMusic.currentTime = 0;
+            }).catch(function () {});
+          }
+          document.removeEventListener('touchstart', unlockAudio);
+          document.removeEventListener('click', unlockAudio);
+        }
+        document.addEventListener('touchstart', unlockAudio, { once: true });
+        document.addEventListener('click', unlockAudio, { once: true });
+      }
+    })();
+  </script>
+  <script defer src="app.js"></script>
+  <script defer src="handdrawn-map.js"></script>
+  <script>
+    (function() {
+      var script = document.createElement('script');
+      script.src = 'https://webapi.amap.com/maps?v=2.0&key=23c07557402ca516ab9862e942a6a86b';
+      script.onload = function() {
+        var map = new AMap.Map('map-container', {
+          zoom: 14,
+          center: [112.29444, 35.14722],
+          viewMode: '2D'
+        });
+        var marker = new AMap.Marker({
+          position: [112.29444, 35.14722],
+          title: '王屋山风景区'
+        });
+        marker.setMap(map);
+        marker.on('click', function () {
+          window.open('https://uri.amap.com/marker?position=112.29444,35.14722&name=王屋山风景区', '_blank');
+        });
+      };
+      document.head.appendChild(script);
+    })();
+  </script>
+
+</body>
+</html>
